@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Facebook</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f0f2f5;
+            color: #050505;
+        }
+
+        /* Header */
+        .header {
+            background-color: #fff;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 100;
+            height: 56px;
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 16px;
+            height: 100%;
+            max-width: 1920px;
+            margin: 0 auto;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex: 1;
+        }
+
+        .logo {
+            width: 40px;
+            height: 40px;
+            color: #1877f2;
+            font-size: 40px;
+        }
+
+        .search-box {
+            display: flex;
+            align-items: center;
+            background-color: #f0f2f5;
+            border-radius: 50px;
+            padding: 8px 16px;
+            width: 240px;
+        }
+
+        .search-box input {
+            border: none;
+            background: transparent;
+            outline: none;
+            margin-left: 8px;
+            width: 100%;
+            font-size: 15px;
+        }
+
+        .search-box i {
+            color: #65676b;
+        }
+
+        .header-center {
+            display: flex;
+            gap: 8px;
+            flex: 1;
+            justify-content: center;
+        }
+
+        .nav-item {
+            padding: 0 40px;
+            height: 56px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            position: relative;
+            color: #65676b;
+            transition: background-color 0.2s;
+        }
+
+        .nav-item:hover {
+            background-color: #f0f2f5;
+            border-radius: 8px;
+        }
+
+        .nav-item.active {
+            color: #1877f2;
+            border-bottom: 3px solid #1877f2;
+        }
+
+        .nav-item i {
+            font-size: 24px;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex: 1;
+            justify-content: flex-end;
+        }
+
+        .icon-btn {
+            width: 40px;
+            height: 40px;
+            background-color: #e4e6eb;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .icon-btn:hover {
+            background-color: #d8dadf;
+        }
+
+        .icon-btn i {
+            font-size: 18px;
+        }
+
+        .profile-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 4px 8px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .profile-btn:hover {
+            background-color: #f0f2f5;
+        }
+
+        .profile-btn img {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+        }
+
+        .profile-btn span {
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        /* Main Container */
+        .main-container {
+            margin-top: 56px;
+            display: flex;
+            max-width: 1920px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Left Sidebar */
+        .left-sidebar {
+            width: 360px;
+            padding: 20px 8px;
+            position: fixed;
+            height: calc(100vh - 56px);
+            overflow-y: auto;
+        }
+
+        .left-sidebar::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .left-sidebar::-webkit-scrollbar-thumb {
+            background-color: #bcc0c4;
+            border-radius: 10px;
+        }
+
+        .sidebar-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 8px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            margin-bottom: 4px;
+        }
+
+        .sidebar-item:hover {
+            background-color: #e4e6eb;
+        }
+
+        .sidebar-item img {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+        }
+
+        .sidebar-item i {
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: #1877f2;
+        }
+
+        .sidebar-item span {
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        .sidebar-divider {
+            height: 1px;
+            background-color: #ced0d4;
+            margin: 8px 0;
+        }
+
+        /* Main Feed */
+        .main-feed {
+            flex: 1;
+            margin-left: 360px;
+            margin-right: 360px;
+            padding: 20px 32px;
+            max-width: 680px;
+           align-content: center;
+        }
+
+        /* Stories */
+        .stories-container {
+            background-color: #fff;
+            border-radius: 8px;
+            padding: 16px;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+            margin-bottom: 16px;
+        }
+
+        .stories {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 8px;
+        }
+
+        .stories::-webkit-scrollbar {
+            height: 8px;
+        }
+
+        .stories::-webkit-scrollbar-thumb {
+            background-color: #bcc0c4;
+            border-radius: 10px;
+        }
+
+        .story {
+            min-width: 110px;
+            height: 200px;
+            border-radius: 8px;
+            overflow: hidden;
+            cursor: pointer;
+            position: relative;
+            transition: transform 0.2s;
+        }
+
+        .story:hover {
+            transform: scale(1.02);
+        }
+
+        .story img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .story-create {
+            background-color: #fff;
+            border: 1px solid #ced0d4;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .story-create-top {
+            flex: 1;
+            background-color: #e4e6eb;
+            position: relative;
+        }
+
+        .story-create-btn {
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 40px;
+            background-color: #1877f2;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 4px solid #fff;
+        }
+
+        .story-create-btn i {
+            color: #fff;
+            font-size: 20px;
+        }
+
+        .story-create-bottom {
+            padding: 28px 8px 12px;
+            text-align: center;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .story-profile {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 4px solid #1877f2;
+        }
+
+        .story-name {
+            position: absolute;
+            bottom: 12px;
+            left: 12px;
+            color: #fff;
+            font-size: 13px;
+            font-weight: 500;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+        }
+
+        /* Create Post */
+        .create-post {
+            background-color: #fff;
+            border-radius: 8px;
+            padding: 12px 16px;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+            margin-bottom: 16px;
+        }
+
+        .create-post-top {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .create-post-top img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+        }
+
+        .create-post-input {
+            flex: 1;
+            background-color: #f0f2f5;
+            border-radius: 50px;
+            padding: 12px 16px;
+            cursor: pointer;
+            color: #65676b;
+            font-size: 15px;
+            transition: background-color 0.2s;
+        }
+
+        .create-post-input:hover {
+            background-color: #e4e6eb;
+        }
+
+        .create-post-divider {
+            height: 1px;
+            background-color: #ced0d4;
+            margin: 12px 0;
+        }
+
+        .create-post-actions {
+            display: flex;
+            justify-content: space-around;
+        }
+
+        .post-action {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px;
+            border-radius: 8px;
+            cursor: pointer;
+            flex: 1;
+            justify-content: center;
+            transition: background-color 0.2s;
+        }
+
+        .post-action:hover {
+            background-color: #f0f2f5;
+        }
+
+        .post-action i {
+            font-size: 24px;
+        }
+
+        .post-action.video i {
+            color: #f3425f;
+        }
+
+        .post-action.photo i {
+            color: #45bd62;
+        }
+
+        .post-action.feeling i {
+            color: #f7b928;
+        }
+
+        .post-action span {
+            font-size: 15px;
+            font-weight: 600;
+            color: #65676b;
+        }
+
+        /* Post */
+        .post {
+            background-color: #fff;
+            border-radius: 8px;
+            padding: 12px 16px;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+            margin-bottom: 16px;
+        }
+
+        .post-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+
+        .post-user {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .post-user img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+        }
+
+        .post-user-info h4 {
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+
+        .post-time {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 13px;
+            color: #65676b;
+        }
+
+        .post-options {
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 50%;
+            transition: background-color 0.2s;
+        }
+
+        .post-options:hover {
+            background-color: #f0f2f5;
+        }
+
+        .post-text {
+            font-size: 15px;
+            line-height: 1.3333;
+            margin-bottom: 12px;
+        }
+
+        .post-image {
+            width: calc(100% + 32px);
+            margin-left: -16px;
+            margin-bottom: 12px;
+            cursor: pointer;
+        }
+
+        .post-image img {
+            width: 100%;
+            display: block;
+        }
+
+        .post-stats {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+            margin-bottom: 8px;
+            font-size: 15px;
+            color: #65676b;
+        }
+
+        .post-reactions {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            cursor: pointer;
+        }
+
+        .reactions-icons {
+            display: flex;
+        }
+
+        .reaction-icon {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            margin-left: -4px;
+        }
+
+        .reaction-icon:first-child {
+            margin-left: 0;
+        }
+
+        .post-engagement {
+            display: flex;
+            gap: 8px;
+        }
+
+        .post-engagement span {
+            cursor: pointer;
+        }
+
+        .post-engagement span:hover {
+            text-decoration: underline;
+        }
+
+        .post-divider {
+            height: 1px;
+            background-color: #ced0d4;
+            margin: 8px 0;
+        }
+
+        .post-actions {
+            display: flex;
+            justify-content: space-around;
+        }
+
+        .post-action-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px;
+            border-radius: 8px;
+            cursor: pointer;
+            flex: 1;
+            justify-content: center;
+            transition: background-color 0.2s;
+            color: #65676b;
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        .post-action-btn:hover {
+            background-color: #f0f2f5;
+        }
+
+        .post-action-btn i {
+            font-size: 18px;
+        }
+
+        /* Right Sidebar */
+        .right-sidebar {
+            width: 360px;
+            padding: 20px 8px;
+            position: fixed;
+            right: 0;
+            height: calc(100vh - 56px);
+            overflow-y: auto;
+        }
+
+        .right-sidebar::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .right-sidebar::-webkit-scrollbar-thumb {
+            background-color: #bcc0c4;
+            border-radius: 10px;
+        }
+
+        .sidebar-section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            padding: 0 8px;
+        }
+
+        .sidebar-section-header h3 {
+            font-size: 17px;
+            font-weight: 600;
+            color: #65676b;
+        }
+
+        .sidebar-section-header i {
+            color: #65676b;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 50%;
+            transition: background-color 0.2s;
+        }
+
+        .sidebar-section-header i:hover {
+            background-color: #e4e6eb;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 8px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            margin-bottom: 4px;
+            position: relative;
+        }
+
+        .contact-item:hover {
+            background-color: #e4e6eb;
+        }
+
+        .contact-item img {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+        }
+
+        .contact-item span {
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        .online-status {
+            position: absolute;
+            bottom: 8px;
+            left: 32px;
+            width: 12px;
+            height: 12px;
+            background-color: #31a24c;
+            border-radius: 50%;
+            border: 2px solid #fff;
+        }
+
+        .sponsored-item {
+            display: flex;
+            gap: 12px;
+            padding: 8px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            margin-bottom: 12px;
+        }
+
+        .sponsored-item:hover {
+            background-color: #e4e6eb;
+        }
+
+        .sponsored-item img {
+            width: 100px;
+            height: 100px;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+
+        .sponsored-info h4 {
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .sponsored-info p {
+            font-size: 13px;
+            color: #65676b;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <div class="header-content">
+            <!-- Left -->
+            <div class="header-left">
+                <i class="fab fa-facebook logo"></i>
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search Facebook">
+                </div>
+            </div>
+
+            <!-- Center -->
+            <div class="header-center">
+                <div class="nav-item active">
+                    <i class="fas fa-home"></i>
+                </div>
+                <div class="nav-item">
+                    <i class="fas fa-tv"></i>
+                </div>
+                <div class="nav-item">
+                    <i class="fas fa-store"></i>
+                </div>
+                <div class="nav-item">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div class="nav-item">
+                    <i class="fas fa-gamepad"></i>
+                </div>
+            </div>
+
+            <!-- Right -->
+            <div class="header-right">
+                <div class="icon-btn">
+                    <i class="fas fa-th"></i>
+                </div>
+                <div class="icon-btn">
+                    <i class="fab fa-facebook-messenger"></i>
+                </div>
+                <div class="icon-btn">
+                    <i class="fas fa-bell"></i>
+                </div>
+                <div class="profile-btn">
+                    <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100&h=100&fit=crop" alt="Profile">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Left Sidebar -->
+        <div class="left-sidebar">
+            <div class="sidebar-item">
+                <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100&h=100&fit=crop" alt="Profile">
+                <span>Andrew Wilson</span>
+            </div>
+            <div class="sidebar-item">
+                <i class="fas fa-user-friends"></i>
+                <span>Friends</span>
+            </div>
+            <div class="sidebar-item">
+                <i class="fas fa-users"></i>
+                <span>Groups</span>
+            </div>
+            <div class="sidebar-item">
+                <i class="fas fa-store"></i>
+                <span>Marketplace</span>
+            </div>
+            <div class="sidebar-item">
+                <i class="fas fa-tv"></i>
+                <span>Watch</span>
+            </div>
+            <div class="sidebar-item">
+                <i class="fas fa-clock"></i>
+                <span>Memories</span>
+            </div>
+            <div class="sidebar-item">
+                <i class="fas fa-bookmark"></i>
+                <span>Saved</span>
+            </div>
+            <div class="sidebar-item">
+                <i class="fas fa-flag"></i>
+                <span>Pages</span>
+            </div>
+            <div class="sidebar-item">
+                <i class="fas fa-calendar"></i>
+                <span>Events</span>
+            </div>
+            <div class="sidebar-item">
+                <i class="fas fa-gamepad"></i>
+                <span>Gaming Video</span>
+            </div>
+            <div class="sidebar-item">
+                <i class="fas fa-video"></i>
+                <span>Live Videos</span>
+            </div>
+            <div class="sidebar-item">
+                <i class="fas fa-bullhorn"></i>
+                <span>Ads Manager</span>
+            </div>
+            <div class="sidebar-item">
+                <i class="fas fa-chart-line"></i>
+                <span>Ads on Meta Business Suite</span>
+            </div>
+            <div class="sidebar-item">
+                <i class="fas fa-donate"></i>
+                <span>Fundraisers</span>
+            </div>
+            <div class="sidebar-item">
+                <i class="fas fa-arrow-down"></i>
+                <span>See More</span>
+            </div>
+        </div>
+
+        <!-- Main Feed -->
+        <div class="main-feed">
+            <!-- Stories -->
+            <div class="stories-container">
+                <div class="stories">
+                    <div class="story story-create">
+                        <div class="story-create-top"></div>
+                        <div class="story-create-btn">
+                            <i class="fas fa-plus"></i>
+                        </div>
+                        <div class="story-create-bottom">Create story</div>
+                    </div>
+                    <div class="story">
+                        <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=300&h=500&fit=crop" alt="Story">
+                        
+                        <div class="story-name">Balen</div>
+                    </div>
+                    <div class="story">
+                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=300&h=500&fit=crop" alt="Story">
+                       
+                        <div class="story-name">Sobita Gautam</div>
+                    </div>
+                    <div class="story">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&h=500&fit=crop" alt="Story">
+                        
+                        <div class="story-name">Sher Bahadur</div>
+                    </div>
+                    <div class="story">
+                        <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=300&h=500&fit=crop" alt="Story">
+                       
+                        <div class="story-name">Toshima Karki</div>
+                    </div>
+                    <div class="story">
+                        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=300&h=500&fit=crop" alt="Story">
+
+                        <div class="story-name">Harke</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Create Post -->
+            <div class="create-post">
+                <div class="create-post-top">
+                    <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100&h=100&fit=crop" alt="Profile">
+                    <div class="create-post-input">What's on your mind, Andrew?</div>
+                </div>
+                <div class="create-post-divider"></div>
+                <div class="create-post-actions">
+                    <div class="post-action video">
+                        <i class="fas fa-video"></i>
+                        <span>Live video</span>
+                    </div>
+                    <div class="post-action photo">
+                        <i class="fas fa-image"></i>
+                        <span>Photo/video</span>
+                    </div>
+                    <div class="post-action feeling">
+                        <i class="fas fa-smile"></i>
+                        <span>Feeling/activity</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Post 1 -->
+            <div class="post">
+                <div class="post-header">
+                    <div class="post-user">
+                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop" alt="User">
+                        <div class="post-user-info">
+                            <h4>Sobita Gautam</h4>
+                            <div class="post-time">
+                                <span>2h</span>
+                                <span>·</span>
+                                <i class="fas fa-globe-americas"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="post-options">
+                        <i class="fas fa-ellipsis-h"></i>
+                    </div>
+                </div>
+                <div class="post-text">
+                    Just witnessed the most amazing sunset! Nature never fails to amaze me. 🌅
+                </div>
+                <div class="post-image">
+                    <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&h=600&fit=crop" alt="Post">
+                </div>
+                <div class="post-stats">
+                    <div class="post-reactions">
+                        <div class="reactions-icons">
+                            <span class="reaction-icon" style="background: linear-gradient(135deg, #3b5998, #1877f2); width: 18px; height: 18px;"></span>
+                            <span class="reaction-icon" style="background: linear-gradient(135deg, #f44336, #ff5722); width: 18px; height: 18px;"></span>
+                        </div>
+                        <span>142</span>
+                    </div>
+                    <div class="post-engagement">
+                        <span>23 comments</span>
+                        <span>8 shares</span>
+                    </div>
+                </div>
+                <div class="post-divider"></div>
+                <div class="post-actions">
+                    <div class="post-action-btn">
+                        <i class="far fa-thumbs-up"></i>
+                        <span>Like</span>
+                    </div>
+                    <div class="post-action-btn">
+                        <i class="far fa-comment"></i>
+                        <span>Comment</span>
+                    </div>
+                    <div class="post-action-btn">
+                        <i class="far fa-share-square"></i>
+                        <span>Share</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Post 2 -->
+            <div class="post">
+                <div class="post-header">
+                    <div class="post-user">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop" alt="User">
+                        <div class="post-user-info">
+                            <h4>Harke Haldar</h4>
+                            <div class="post-time">
+                                <span>4h</span>
+                                <span>·</span>
+                                <i class="fas fa-globe-americas"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="post-options">
+                        <i class="fas fa-ellipsis-h"></i>
+                    </div>
+                </div>
+                <div class="post-text">
+                    Happy New Year everyone! Wishing you all a fantastic year ahead filled with joy and success! 🎆🎉
+                </div>
+                <div class="post-image">
+                    <img src="https://images.unsplash.com/photo-1467810563316-b5476525c0f9?w=800&h=600&fit=crop" alt="Post">
+                </div>
+                <div class="post-stats">
+                    <div class="post-reactions">
+                        <div class="reactions-icons">
+                            <span class="reaction-icon" style="background: linear-gradient(135deg, #3b5998, #1877f2); width: 18px; height: 18px;"></span>
+                            <span class="reaction-icon" style="background: linear-gradient(135deg, #f44336, #ff5722); width: 18px; height: 18px;"></span>
+                            <span class="reaction-icon" style="background: linear-gradient(135deg, #ffc107, #ff9800); width: 18px; height: 18px;"></span>
+                        </div>
+                        <span>286</span>
+                    </div>
+                    <div class="post-engagement">
+                        <span>45 comments</span>
+                        <span>12 shares</span>
+                    </div>
+                </div>
+                <div class="post-divider"></div>
+                <div class="post-actions">
+                    <div class="post-action-btn">
+                        <i class="far fa-thumbs-up"></i>
+                        <span>Like</span>
+                    </div>
+                    <div class="post-action-btn">
+                        <i class="far fa-comment"></i>
+                        <span>Comment</span>
+                    </div>
+                    <div class="post-action-btn">
+                        <i class="far fa-share-square"></i>
+                        <span>Share</span>
+                    </div>
+                </div>
+            </div>
+             <div class="post">
+                <div class="post-header">
+                    <div class="post-user">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop"
+                            alt="User">
+                        <div class="post-user-info">
+                            <h4>Vote for balen</h4>
+                            <div class="post-time">
+                                <span>4h</span>
+                                <span>·</span>
+                                <i class="fas fa-globe-americas"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="post-options">
+                        <i class="fas fa-ellipsis-h"></i>
+                    </div>
+                </div>
+                <div class="post-text">
+                    Nepal is a beautiful country with stunning landscapes and rich culture. I feel so lucky to have visited it! 🇳🇵❤️
+                </div>
+                <div class="post-image">
+                    <img src="https://images.unsplash.com/photo-1571401835393-8c5f35328320?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTZ8fG5lcGFsfGVufDB8fDB8fHww"
+                        alt="Post">
+                </div>
+                <div class="post-stats">
+                    <div class="post-reactions">
+                        <div class="reactions-icons">
+                            <span class="reaction-icon"
+                                style="background: linear-gradient(135deg, #3b5998, #1877f2); width: 18px; height: 18px;"></span>
+                            <span class="reaction-icon"
+                                style="background: linear-gradient(135deg, #f44336, #ff5722); width: 18px; height: 18px;"></span>
+                            <span class="reaction-icon"
+                                style="background: linear-gradient(135deg, #ffc107, #ff9800); width: 18px; height: 18px;"></span>
+                        </div>
+                        <span>286</span>
+                    </div>
+                    <div class="post-engagement">
+                        <span>45 comments</span>
+                        <span>12 shares</span>
+                    </div>
+                </div>
+                <div class="post-divider"></div>
+                <div class="post-actions">
+                    <div class="post-action-btn">
+                        <i class="far fa-thumbs-up"></i>
+                        <span>Like</span>
+                    </div>
+                    <div class="post-action-btn">
+                        <i class="far fa-comment"></i>
+                        <span>Comment</span>
+                    </div>
+                    <div class="post-action-btn">
+                        <i class="far fa-share-square"></i>
+                        <span>Share</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="post">
+                <div class="post-header">
+                    <div class="post-user">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop"
+                            alt="User">
+                        <div class="post-user-info">
+                            <h4>KP SHARMA OLI</h4>
+                            <div class="post-time">
+                                <span>4h</span>
+                                <span>·</span>
+                                <i class="fas fa-globe-americas"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="post-options">
+                        <i class="fas fa-ellipsis-h"></i>
+                    </div>
+                </div>
+                <div class="post-text">
+                    Nepal after 5 years if people vote for me  🌃✨
+                </div>
+                <div class="post-image">
+                    <img src="https://images.unsplash.com/photo-1636753260398-c0ce9f1268fa?q=80&w=1169&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                        alt="Post">
+                </div>
+                <div class="post-stats">
+                    <div class="post-reactions">
+                        <div class="reactions-icons">
+                            <span class="reaction-icon"
+                                style="background: linear-gradient(135deg, #3b5998, #1877f2); width: 18px; height: 18px;"></span>
+                            <span class="reaction-icon"
+                                style="background: linear-gradient(135deg, #f44336, #ff5722); width: 18px; height: 18px;"></span>
+                            <span class="reaction-icon"
+                                style="background: linear-gradient(135deg, #ffc107, #ff9800); width: 18px; height: 18px;"></span>
+                        </div>
+                        <span>286</span>
+                    </div>
+                    <div class="post-engagement">
+                        <span>45 comments</span>
+                        <span>12 shares</span>
+                    </div>
+                </div>
+                <div class="post-divider"></div>
+                <div class="post-actions">
+                    <div class="post-action-btn">
+                        <i class="far fa-thumbs-up"></i>
+                        <span>Like</span>
+                    </div>
+                    <div class="post-action-btn">
+                        <i class="far fa-comment"></i>
+                        <span>Comment</span>
+                    </div>
+                    <div class="post-action-btn">
+                        <i class="far fa-share-square"></i>
+                        <span>Share</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="post">
+                <div class="post-header">
+                    <div class="post-user">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop"
+                            alt="User">
+                        <div class="post-user-info">
+                            <h4>SHER BAHADUR DEUBA</h4>
+                            <div class="post-time">
+                                <span>4h</span>
+                                <span>·</span>
+                                <i class="fas fa-globe-americas"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="post-options">
+                        <i class="fas fa-ellipsis-h"></i>
+                    </div>
+                </div>
+                <div class="post-text">
+                    Cristiano Ronaldo has ended a brief protest/strike at Cristiano Ronaldo’s Saudi Pro League club
+                    Al-Nassr and returned to the starting lineup, scoring early in a recent league match vs Al-Fateh —
+                    extending his streak of scoring in 24 straight years and boosting his club’s title push.
+                    <div class="post-image">
+                        <img src="https://images.unsplash.com/photo-1724064710352-3cbcee4bc3a8?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8cm9uYWxkb3xlbnwwfHwwfHx8MA%3D%3D"
+                            alt="Post">
+                    </div>
+                    <div class="post-stats">
+                        <div class="post-reactions">
+                            <div class="reactions-icons">
+                                <span class="reaction-icon"
+                                    style="background: linear-gradient(135deg, #3b5998, #1877f2); width: 18px; height: 18px;"></span>
+                                <span class="reaction-icon"
+                                    style="background: linear-gradient(135deg, #f44336, #ff5722); width: 18px; height: 18px;"></span>
+                                <span class="reaction-icon"
+                                    style="background: linear-gradient(135deg, #ffc107, #ff9800); width: 18px; height: 18px;"></span>
+                            </div>
+                            <span>286</span>
+                        </div>
+                        <div class="post-engagement">
+                            <span>45 comments</span>
+                            <span>12 shares</span>
+                        </div>
+                    </div>
+                    <div class="post-divider"></div>
+                    <div class="post-actions">
+                        <div class="post-action-btn">
+                            <i class="far fa-thumbs-up"></i>
+                            <span>Like</span>
+                        </div>
+                        <div class="post-action-btn">
+                            <i class="far fa-comment"></i>
+                            <span>Comment</span>
+                        </div>
+                        <div class="post-action-btn">
+                            <i class="far fa-share-square"></i>
+                            <span>Share</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Sidebar -->
+        <div class="right-sidebar">
+            <!-- Sponsored -->
+            <div class="sidebar-section-header">
+                <h3>Sponsored</h3>
+            </div>
+            <div class="sponsored-item">
+                <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200&h=200&fit=crop" alt="Sponsored">
+                <div class="sponsored-info">
+                    <h4>Apple Watch</h4>
+                    <p>shop.apple.com</p>
+                </div>
+            </div>
+            <div class="sponsored-item">
+                <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=200&h=200&fit=crop" alt="Sponsored">
+                <div class="sponsored-info">
+                    <h4>Nike Shoes</h4>
+                    <p>nike.com</p>
+                </div>
+            </div>
+
+            <div class="sidebar-divider"></div>
+
+            <!-- Contacts -->
+            <div class="sidebar-section-header">
+                <h3>Contacts</h3>
+                <div>
+                    <i class="fas fa-video"></i>
+                    <i class="fas fa-search"></i>
+                    <i class="fas fa-ellipsis-h"></i>
+                </div>
+            </div>
+            <div class="contact-item">
+                <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=100&h=100&fit=crop" alt="Contact">
+                <span>Balendra kumar sah</span>
+                <div class="online-status"></div>
+            </div>
+            <div class="contact-item">
+                <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop" alt="Contact">
+                <span>Rabi lamichhane</span>
+                <div class="online-status"></div>
+            </div>
+            <div class="contact-item">
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop" alt="Contact">
+                <span>Khagda prassad oli</span>
+                <div class="online-status"></div>
+            </div>
+            <div class="contact-item">
+                <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop" alt="Contact">
+                <span>Puspa kamal dahal</span>
+            </div>
+            <div class="contact-item">
+                <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&h=100&fit=crop" alt="Contact">
+                <span>Harka sampang</span>
+            </div>
+            <div class="contact-item">
+                <img src="https://images.unsplash.com/photo-1527980965255-d3b416303d12?w=100&h=100&fit=crop" alt="Contact">
+                <span>Sher bahadur deuba</span>
+                <div class="online-status"></div>
+            </div>
+            <div class="contact-item">
+                <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&h=100&fit=crop" alt="Contact">
+                <span>Baburam bhattrai</span>
+            </div>
+            <div class="contact-item">
+                <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&h=100&fit=crop" alt="Contact">
+                <span>Prakash kumar</span>
+                <div class="online-status"></div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
